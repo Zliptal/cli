@@ -1,8 +1,6 @@
 # Zliptal CLI (optional)
 
-> **You may not need this.** To use Zliptal from Claude Code, Cursor and similar tools, create an API key in Zliptal → Settings → Developers and add the hosted MCP server at `https://zliptal.com/api/v1/mcp`. See the [skill's setup](https://github.com/zliptal/talent-sourcing-skill#2-connect-zliptal-to-fetch-real-profiles). This CLI is for people who want a terminal command or a local (stdio) MCP server.
->
-> The package is **not published to npm yet**. Until it is, install it from source (below) and replace `npx -y @zliptal/cli` in the examples with `zliptal`.
+> **This project is retired and archived.** Zliptal now offers a hosted MCP server, so there is nothing to install: create an API key in Zliptal → Settings → Developers and add `https://zliptal.com/api/v1/mcp` to your AI tool. See the [talent-sourcing skill](https://github.com/zliptal/talent-sourcing-skill#2-connect-zliptal-to-fetch-real-profiles).
 
 Talent sourcing from your terminal and your AI coding tools. Describe who you want to hire, get a scored list of real profiles, shortlist them, and (only if you choose) email them, all through your own [Zliptal](https://zliptal.com) account.
 
