@@ -1,0 +1,32 @@
+{
+  "name": "@zliptal/cli",
+  "version": "0.1.0",
+  "description": "Zliptal talent sourcing from your terminal and AI coding tools: command line plus a stdio MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "zliptal": "dist/bin.js" },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": ["recruiting", "talent-sourcing", "ats", "mcp", "model-context-protocol", "claude", "codex", "cli"],
+  "homepage": "https://zliptal.com",
+  "repository": { "type": "git", "url": "git+https://github.com/zliptal/cli.git" },
+  "bugs": { "url": "https://github.com/zliptal/cli/issues" },
+  "publishConfig": { "access": "public", "provenance": true },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
