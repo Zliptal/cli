@@ -22,7 +22,7 @@
   "publishConfig": { "access": "public", "provenance": true },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
-    "zod": "^3.25.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
