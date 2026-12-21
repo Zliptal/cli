@@ -1,4 +1,8 @@
-# @zliptal/cli
+# Zliptal CLI (optional)
+
+> **You may not need this.** To use Zliptal from Claude Code, Cursor and similar tools, create an API key in Zliptal → Settings → Developers and add the hosted MCP server at `https://zliptal.com/api/v1/mcp`. See the [skill's setup](https://github.com/zliptal/talent-sourcing-skill#2-connect-zliptal-to-fetch-real-profiles). This CLI is for people who want a terminal command or a local (stdio) MCP server.
+>
+> The package is **not published to npm yet**. Until it is, install it from source (below) and replace `npx -y @zliptal/cli` in the examples with `zliptal`.
 
 Talent sourcing from your terminal and your AI coding tools. Describe who you want to hire, get a scored list of real profiles, shortlist them, and (only if you choose) email them, all through your own [Zliptal](https://zliptal.com) account.
 
@@ -12,12 +16,14 @@ Pair it with the [talent-sourcing skill](https://github.com/zliptal/talent-sourc
 ## Install and sign in
 
 ```bash
-npx -y @zliptal/cli login
+git clone https://github.com/zliptal/cli && cd cli
+npm ci && npm run build && npm link      # puts `zliptal` on your PATH
+zliptal login
 ```
 
 Your browser opens, you check the code, pick a workspace and the permissions to grant, and approve. There is no key to copy. The CLI stores its own key in `~/.config/zliptal/credentials.json` (mode `0600`). New accounts may receive a small number of starter credits on first login so you can try a search; see [Cost](#cost).
 
-Requires Node 20 or newer. For frequent use: `npm i -g @zliptal/cli`.
+Requires Node 20 or newer. Instead of signing in you can set `ZLIPTAL_API_KEY` to a key from Settings → Developers.
 
 ## Use it from the command line
 
@@ -35,13 +41,13 @@ Every command takes `--json`. `zliptal --help` lists everything.
 ## Use it from an AI tool (MCP)
 
 ```bash
-npx -y @zliptal/cli setup claude-code     # or: codex, cursor, windsurf, vscode
+zliptal setup claude-code     # or: codex, cursor, windsurf, vscode
 ```
 
 prints the exact config. For most tools it is:
 
 ```json
-{ "mcpServers": { "zliptal": { "command": "npx", "args": ["-y", "@zliptal/cli", "mcp"] } } }
+{ "mcpServers": { "zliptal": { "command": "zliptal", "args": ["mcp"] } } }
 ```
 
 The server uses the login you made above (or `ZLIPTAL_API_KEY`). It exposes 18 tools: status, parse, estimate, search, load more, past searches, profiles, enrich, lists, export, jobs, add to job, and outreach drafting.
@@ -76,8 +82,8 @@ Reading, parsing, estimating, listing and exporting are free. Searching costs ab
 ## Try it without an account
 
 ```bash
-npx -y @zliptal/cli mock-server &
-ZLIPTAL_API_URL=http://127.0.0.1:8787 npx -y @zliptal/cli login --no-browser
+zliptal mock-server &
+ZLIPTAL_API_URL=http://127.0.0.1:8787 zliptal login --no-browser
 ```
 
 The mock follows the real API's rules and returns obviously fake people. It is also what the test suite runs against.
